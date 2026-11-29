@@ -5,6 +5,7 @@
 #include <sstream>
 #include <algorithm>
 #include <cctype>
+#include <queue>
 
 DepartmentTree::DepartmentTree(){
     root = nullptr;
@@ -311,7 +312,90 @@ void DepartmentTree::displayPreorder() const {
     preorderHelper(root);
 }
 
+void DepartmentTree::displayLevelOrder() const {
+    if (root == nullptr) {
+        cout << "The department tree is empty." << endl;
+        return;
+    }
 
+    cout << "Level-order traversal:" << endl;
+
+    queue<DepartmentNode*> departmentQueue;
+    departmentQueue.push(root);
+
+    while (!departmentQueue.empty()) {
+        DepartmentNode* current = departmentQueue.front();
+        departmentQueue.pop();
+
+        cout << current->name << endl;
+
+        for (DepartmentNode* child : current->children) {
+             departmentQueue.push(child);
+        }
+    }
+}
+
+int DepartmentTree::countDepartments(DepartmentNode* node) const {
+    if (node == nullptr) {
+        return 0;
+    }
+
+    int total = 1;
+    for (DeparmtnetNode* child : node->children) {
+         total += countDepartments(child);
+    }
+    return total;
+}
+int DepartmentTree::countLeaves(DepartmentNode* node) const {
+    if (node == nullptr) {
+        return 0;
+    } 
+    if (node->children.empty()) {
+        return 1;
+    }
+    int total = 0;
+
+    for (DepartmentNode* child : node->children) {
+        total += countLeaves(child);
+    }
+
+    return total;
+}
+
+int DepartmentTree::calculateHeight(DepartmentNode* node) const {
+    if (node == nullptr) {
+       return -1;
+    }
+    int maxHeight = -1;
+
+    for (DepartmentNode* child : node->children) {
+         int childHeight = calculateHeight(child);
+
+         if (childHeight > maxHeight) {
+            maxHeight = childHeight;
+         }
+    }
+    return maxHeight + 1;
+}
+
+void DepartmentTree::displayStatistics() const {
+    cout << "Department Statistics:" << endl;
+
+    if (root == nullptr) {
+        cout << "Total Department: 0" << endl;
+        cout << "Leaf Department: 0" << endl;
+        cout << "Tree Height: N/A" << endl;
+        return;
+    }
+    cout << "Total Departments: "
+         << countDepartments(root) << endl;
+
+    cout << "Leaf Departments: "
+         << countLeaves(root) << endl;
+
+    cout << "Tree Height: "
+         << calculateHeight(root) << endl;
+}
 
             
 
