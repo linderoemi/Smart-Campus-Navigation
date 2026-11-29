@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <iostream>
+#include <queue>
 #include <string>
 #include <fstream>
 #include <sstream>
@@ -94,6 +95,32 @@ void Graph::loadGraph(string vfilename, string efilename){
     }
 }
 
+void Graph::bfsReachable(string start){
+    unordered_map<string, bool> visited;
+    unordered_map<string, int> distance;
+    queue<string> Q;
+
+    visited[start] = true;
+    distance[start] = 0;
+    Q.push(start);
+
+    while(!Q.empty()){
+        string current = Q.front();
+        Q.pop();
+        cout << current << " (Distance: " << distance[current] << ")" << endl;
+
+        for (const auto& neighbor : adjList[current]){
+            if (!visited[neighbor]){
+                visited[neighbor] = true;
+                distance[neighbor] = distance[current] + 1;
+                Q.push(neighbor);
+            }
+        }
+    }
+
+    cout << "Reachable: " << visited.size() << " of " << adjList.size() << " buildings" << endl;
+
+}
 vector<string> Graph::getBuildingNames(){
     vector<string> buildingNames;
     for (const auto& [node, neighbors] : adjList){

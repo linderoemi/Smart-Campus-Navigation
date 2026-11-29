@@ -106,7 +106,12 @@ int main(){
         }
         else if (choice == 5){
             //Find Reachable Buildings (BFS) function
+            string startHere;
+            cout << "Enter starting building: ";
+            cin >> startHere;
+            g.bfsReachable(startHere);
         }
+        
         else if (choice == 6){
             //Add Department function
             string department;

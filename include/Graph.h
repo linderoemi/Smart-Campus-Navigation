@@ -2,6 +2,7 @@
 #define GRAPH_H
 
 #include <string>
+#include <queue>
 #include <vector>
 #include <unordered_map>
 
@@ -17,6 +18,9 @@ class Graph{
         void printGraph();
         void degreeCount();
         void loadGraph(string vfilename, string efilename);
+
+        void bfsReachable(string start);
+        void bfsShortestPath(string start, string end);
 
         //for member a loadfile argument
         vector<string> getBuildingNames();
