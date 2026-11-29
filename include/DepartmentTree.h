@@ -26,9 +26,15 @@ private:
   void preorderHelper(DepartmentNode* node) const;
   void displayHierarchyHelper(DepartmentNode* node, int depth) const;
 
+  void postorderHelper(DepartmentNode* node) const;
+  int countDepartments(DepartmentNode* node) const;
+  int countLeaves(DepartmentNode* node) const;
+  int calculateHeight(DepartmentNode* node) const;
+
 public:
     DepartmentTree();
     ~DepartmentTree();
+
     DepartmentTree(const DepartmentTree&) = delete;
     DepartmentTree& operator=(const DepartmentTree&) = delete;
 
@@ -42,8 +48,11 @@ public:
          const std::string& name) const;
 
      void displayHierarchy() const;
-
      void displayPreorder() const;
+
+     void displayPostorder() const;
+     void displayLevelOrder() const;
+     void displayStatistics() const;
 
      bool isEmpty() const;
 };
