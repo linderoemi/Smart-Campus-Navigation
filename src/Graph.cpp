@@ -119,6 +119,53 @@ void Graph::bfsReachable(string start){
     }
 
     cout << "Reachable: " << visited.size() << " of " << adjList.size() << " buildings" << endl;
+}
+
+void Graph::bfsShortestPath(string start, string end){
+    unordered_map<string, bool> visited;
+    unordered_map<string, int> distance;
+    queue<string> Q;
+
+    cout << start << " to " << end << ":" << endl;
+
+    visited[start] = true;
+    distance[start] = 0;
+    Q.push(start);
+
+    while (!Q.empty()){
+        string current = Q.front();
+        Q.pop();
+
+        if (current == end){
+            break;
+        }
+        for (const auto& neighbor : adjList[current]){
+            if (!visited[neighbor]){
+                visited[neighbor] = true;
+                distance[neighbor] = distance[current] + 1;
+                Q.push(neighbor);
+            }
+        }
+    }
+
+    if (!visited[end]){
+        cout << "No path between these buildings." << endl;
+    }
+    else{
+        cout << "Connections: " << distance[end] << endl;
+    }
+
+}
+
+void Graph::connectivityReport(){
+    cout << "Total buildings: " << adjList.size() << endl;
+    
+    int totalConnections = 0;
+    for (const auto& [node, neighbors] : adjList){
+        int count = neighbors.size();
+        totalConnections += count;
+    }
+    cout << "Total connections: " << totalConnections / 2 << endl;
 
 }
 vector<string> Graph::getBuildingNames(){

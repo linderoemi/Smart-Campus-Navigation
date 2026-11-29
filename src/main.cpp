@@ -25,14 +25,22 @@ void displayMenu()
     cout << endl;
     cout << "1. View All Facilities" << endl;
     cout << "2. Search Facility by ID" << endl;
-    cout << "3. View Campus Graph" << endl;
-    cout << "4. Display Graph Counts and Degrees" << endl;
-    cout << "5. Find Reachable Buildings (BFS)" << endl;
-    cout << "6. Add Department" << endl;
-    cout << "7. Search Department" << endl;
-    cout << "8. Display department hierarchy" << endl;
-    cout << "9. Run preorder traversal" << endl;
-    cout << "10. Exit" << endl;
+    cout << "3. Search Facilitiy by Name" << endl;
+    cout << "4. Search Facility by Category" << endl;
+    cout << "5. View Campus Graph" << endl;
+    cout << "6. Display Graph Counts and Degrees" << endl;
+    cout << "7. Find Reachable Buildings (BFS)" << endl;
+    cout << "8. Find Shortest Path (BFS)" << endl;
+    cout << "9. Add Department" << endl;
+    cout << "10. Search Department" << endl;
+    cout << "11. Display department hierarchy" << endl;
+    cout << "12. Run preorder traversal" << endl;
+    cout << "13. Run postorder traversal" << endl;
+    cout << "14. Level-order traversal" << endl;
+    cout << "15. Department statistics" << endl;
+    cout << "16. Facility category report" << endl;
+    cout << "17. Graph connectivity report" << endl;
+    cout << "18. Exit" << endl;
 
     cout << endl;
     cout << "Enter Choice: ";
@@ -97,22 +105,39 @@ int main(){
             facilityDatabase.searchByID(ID);
         }
         else if (choice == 3){
-            //Display graph through adjacency list
-            g.printGraph();
+            //Facility by name
         }
         else if (choice == 4){
-            //Display count and degrees
-            g.degreeCount();
+            //Facility by category
         }
         else if (choice == 5){
+            //View Campus Graph
+            g.printGraph();
+        }
+        else if (choice == 6){
+            //Display graph count and degrees
+            g.degreeCount();
+        }
+        else if (choice == 7){
             //Find Reachable Buildings (BFS) function
             string startHere;
             cout << "Enter starting building: ";
-            cin >> startHere;
+            getline(cin >> ws, startHere);
             g.bfsReachable(startHere);
         }
-        
-        else if (choice == 6){
+
+        else if (choice == 8){
+            //Find shortest path between 2 buildings
+            string startHere;
+            string endHere;
+            cout << "Enter starting building: ";
+            getline(cin >> ws, startHere);
+            cout << "Enter destination building: ";
+            getline(cin >> ws, endHere);
+            g.bfsShortestPath(startHere, endHere);
+        }
+
+        else if (choice == 9){
             //Add Department function
             string department;
             string parent;
@@ -123,26 +148,41 @@ int main(){
             departmentTree.addDepartment(department, parent);
 
         }
-        else if (choice == 7){
+        else if (choice == 10){
             //Search Department function
             string department;
             cout << "Enter department name: ";
             cin >> department;
             departmentTree.searchDepartment(department);
         }
-        else if (choice == 8){
+        else if (choice == 11){
             //Display department hierarchy function
             departmentTree.displayHierarchy();
         }
-        else if (choice == 9){
+        else if (choice == 12){
             //Run preorder traversal function
             departmentTree.displayPreorder();
         }
+        else if (choice == 13){
+            //Run postorder traversal
+        }
+        else if (choice == 14){
+            //Run level-order traversal
+        }
+        else if (choice == 15){
+            //Department stats
+        }
+        else if (choice == 16){
+            //Facility report
+        }
+        else if (choice == 17){
+            //Connectivity report
+            g.connectivityReport();
+        }
         
-        
-    } while (choice != 10);
+    } while (choice != 18);
 
-    if (choice == 10){
+    if (choice == 18){
         cout << "Exiting..." << endl;
     }
 
