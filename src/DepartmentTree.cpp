@@ -312,6 +312,22 @@ void DepartmentTree::displayPreorder() const {
     preorderHelper(root);
 }
 
+void DepartmentTree::postorderHelper(DepartmentNode* node) const {
+    if (node == nullptr) {
+        return;
+    }
+    for (DepartmentNode* child : node->children) {
+        postorderHelper(child);
+    }
+
+    cout << node->name << endl;
+}
+void DepartmentTree::displayPostorder() const {
+    if (root == nullptr) {
+        cout << "The department tree is empty." << endl;
+        return;
+    }
+
 void DepartmentTree::displayLevelOrder() const {
     if (root == nullptr) {
         cout << "The department tree is empty." << endl;
@@ -341,7 +357,7 @@ int DepartmentTree::countDepartments(DepartmentNode* node) const {
     }
 
     int total = 1;
-    for (DeparmtnetNode* child : node->children) {
+    for (DepartmentNode* child : node->children) {
          total += countDepartments(child);
     }
     return total;
