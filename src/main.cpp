@@ -85,11 +85,11 @@ int main(){
 
         cin >> choice;
 
-        if (cin.fail())
-        {
+        if ((choice<1) || (choice>18))
+        {   
+            cout << "Invalid choice. Please try again." << endl;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid choice. Please try again." << endl;
             continue;
         }
 

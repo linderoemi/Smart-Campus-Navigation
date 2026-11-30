@@ -50,8 +50,8 @@ void Graph::degreeCount(){
         totalConnections += count;
         cout << node << "|" << count << endl;
     }
-    cout << "Total buildings:" << adjList.size() << ". ";
-    cout << "Total connections:" << totalConnections / 2 << "." << endl;
+    cout << "Total buildings:" << adjList.size() << " ";
+    cout << "Total connections:" << totalConnections / 2 << endl;
 }
 
 void Graph::loadGraph(string vfilename, string efilename){
@@ -151,6 +151,9 @@ void Graph::bfsShortestPath(string start, string end){
     if (!visited[end]){
         cout << "No path between these buildings." << endl;
     }
+    else if (start == end){
+        cout << "0 connections." << endl;
+    }
     else{
         cout << "Connections: " << distance[end] << endl;
     }
@@ -158,16 +161,46 @@ void Graph::bfsShortestPath(string start, string end){
 }
 
 void Graph::connectivityReport(){
-    cout << "Total buildings: " << adjList.size() << endl;
-    
     int totalConnections = 0;
+    vector<string> maxNode;
+    vector<string> minNode;
+    int maxConnections = 0;
+
     for (const auto& [node, neighbors] : adjList){
         int count = neighbors.size();
+        if (count == 0){
+            minNode.push_back(node);
+        }
         totalConnections += count;
+
+        if (count > maxConnections){
+            maxNode.clear();
+            maxConnections = count;
+            maxNode.push_back(node);
+        }
+        else if (count == maxConnections){
+            maxNode.push_back(node);
+        }
     }
+
+    cout << "Total buildings: " << adjList.size() << endl;
     cout << "Total connections: " << totalConnections / 2 << endl;
 
+    cout << "Building(s) with the highest degree count (" << maxConnections << "): ";
+    for (const auto& building : maxNode){
+        cout << building << " ";
+    }
+    cout << endl;
+
+    cout << "Isolated buildings: ";
+    for (const auto& building : minNode){
+        cout << building << " ";
+    }
+    cout << endl;
+
 }
+
+
 vector<string> Graph::getBuildingNames(){
     vector<string> buildingNames;
     for (const auto& [node, neighbors] : adjList){
