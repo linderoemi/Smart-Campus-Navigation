@@ -18,6 +18,11 @@ class Graph{
         void degreeCount();
         void loadGraph(string vfilename, string efilename);
 
+        void bfsReachable(string start);
+        void bfsShortestPath(string start, string end);
+
+        void connectivityReport();
+
         //for member a loadfile argument
         vector<string> getBuildingNames();
 
