@@ -25,7 +25,7 @@ void displayMenu()
     cout << endl;
     cout << "1. View All Facilities" << endl;
     cout << "2. Search Facility by ID" << endl;
-    cout << "3. Search Facilitiy by Name" << endl;
+    cout << "3. Search Facility by Name" << endl;
     cout << "4. Search Facility by Category" << endl;
     cout << "5. View Campus Graph" << endl;
     cout << "6. Display Graph Counts and Degrees" << endl;
@@ -46,26 +46,30 @@ void displayMenu()
     cout << "Enter Choice: ";
 }
 
-int main(){
+
+bool blankName(const string& name){
+    return name.find_first_not_of(" \t\r\n\f\v") == string::npos;
+}
+int main(int argc, char* argv[]){
 
     Graph g;
     FacilityDatabase facilityDatabase;
     DepartmentTree departmentTree;
 
 
-    string bfilename;
-    string cfilename;
-    string dfilename;
-    string ffilename;
+    if (argc > 2){
+        cout << "Usage: " << argv[0] << " [data-directory]" << endl;
+        return 1;
+    }
 
-    cout << "Enter buildings file name (e.g., data/file.txt): " << endl;
-    cin >> bfilename;
-    cout << "Enter connections file name (e.g., data/file.txt): " << endl;
-    cin >> cfilename;
-    cout << "Enter departments file name (e.g., data/file.txt): " << endl;
-    cin >> dfilename;
-    cout << "Enter facilities file name (e.g., data/file.txt): "<< endl;
-    cin >> ffilename;
+    string dataDirectory = "data";
+    if (argc == 2){
+        dataDirectory = argv[1];
+    }
+    string bfilename = dataDirectory + "/buildings.txt";
+    string cfilename = dataDirectory + "/connections.txt";
+    string dfilename = dataDirectory + "/departments.txt";
+    string ffilename = dataDirectory + "/facilities.txt";
 
     
     g.loadGraph(bfilename, cfilename);
@@ -75,21 +79,28 @@ int main(){
 
     int departmentsAccepted = 0, departmentsRejected = 0;
     departmentTree.loadFromFile(dfilename, departmentsAccepted, departmentsRejected);
+    cout << dfilename << ": " << departmentsAccepted << " accepted, "
+         << departmentsRejected << " rejected" << endl;
 
     
 
-    int choice;
+    int choice = 0;
+    string input;
     do
     {
         displayMenu();
 
-        cin >> choice;
+        if (!getline(cin, input)){
+            break;
+        }
+        stringstream menuInput(input);
+        char extra;
 
-        if ((choice<1) || (choice>18))
+        if (!(menuInput >> choice) || (menuInput >> extra) ||
+            (choice<0) || (choice>18))
         {   
             cout << "Invalid choice. Please try again." << endl;
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = -1;
             continue;
         }
 
@@ -101,14 +112,28 @@ int main(){
             //Search Facility by ID function
             string ID;
             cout << "Enter facility ID: ";
-            cin >> ID;
+            if (!getline(cin, ID)){
+                break;
+            }
             facilityDatabase.searchByID(ID);
         }
         else if (choice == 3){
             //Facility by name
+            string name;
+            cout << "Enter facility name: ";
+            if (!getline(cin, name)){
+                break;
+            }
+            facilityDatabase.searchByName(name);
         }
         else if (choice == 4){
             //Facility by category
+            string category;
+            cout << "Enter facility category: ";
+            if (!getline(cin, category)){
+                break;
+            }
+            facilityDatabase.searchByCategory(category);
         }
         else if (choice == 5){
             //View Campus Graph
@@ -122,7 +147,13 @@ int main(){
             //Find Reachable Buildings (BFS) function
             string startHere;
             cout << "Enter starting building: ";
-            getline(cin >> ws, startHere);
+            if (!getline(cin, startHere)){
+                break;
+            }
+            if (blankName(startHere)){
+                cout << "Error: Starting building cannot be empty." << endl;
+                continue;
+            }
             g.bfsReachable(startHere);
         }
 
@@ -131,9 +162,21 @@ int main(){
             string startHere;
             string endHere;
             cout << "Enter starting building: ";
-            getline(cin >> ws, startHere);
+            if (!getline(cin, startHere)){
+                break;
+            }
+            if (blankName(startHere)){
+                cout << "Error: Starting building cannot be empty." << endl;
+                continue;
+            }
             cout << "Enter destination building: ";
-            getline(cin >> ws, endHere);
+            if (!getline(cin, endHere)){
+                break;
+            }
+            if (blankName(endHere)){
+                cout << "Error: Destination building cannot be empty." << endl;
+                continue;
+            }
             g.bfsShortestPath(startHere, endHere);
         }
 
@@ -142,17 +185,44 @@ int main(){
             string department;
             string parent;
             cout << "Enter department name: ";
-            cin >> department;
-            cout << "Enter parent department: ";
-            cin >> parent;
-            departmentTree.addDepartment(department, parent);
+            if (!getline(cin, department)){
+                break;
+            }
+            if (blankName(department)){
+                cout << "Error: Department name cannot be empty." << endl;
+                continue;
+            }
+            if (!departmentTree.isEmpty()){
+                cout << "Enter parent department: ";
+                if (!getline(cin, parent)){
+                    break;
+                }
+                if (blankName(parent)){
+                    cout << "Error: Parent department cannot be empty." << endl;
+                    continue;
+                }
+            }
+            if (!departmentTree.addDepartment(department, parent)){
+                cout << "Error: Cannot add " << department
+                     << ". Check for a duplicate name or unknown parent "
+                     << parent << "." << endl;
+            }
+            else{
+                cout << "Department added successfully." << endl;
+            }
 
         }
         else if (choice == 10){
             //Search Department function
             string department;
             cout << "Enter department name: ";
-            cin >> department;
+            if (!getline(cin, department)){
+                break;
+            }
+            if (blankName(department)){
+                cout << "Error: Department name cannot be empty." << endl;
+                continue;
+            }
             departmentTree.searchDepartment(department);
         }
         else if (choice == 11){
@@ -177,15 +247,16 @@ int main(){
         }
         else if (choice == 16){
             //Facility report
+            facilityDatabase.categoryReport();
         }
         else if (choice == 17){
             //Connectivity report
             g.connectivityReport();
         }
         
-    } while (choice != 18);
+    } while (choice != 18 && choice != 0);
 
-    if (choice == 18){
+    if (choice == 18 || choice == 0){
         cout << "Exiting..." << endl;
     }
 
