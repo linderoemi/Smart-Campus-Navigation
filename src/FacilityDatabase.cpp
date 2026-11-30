@@ -4,7 +4,10 @@
 #include <cctype>
 #include <fstream>
 #include <iostream>
+#include <iomanip>
 #include <sstream>
+
+
 
 using namespace std;
 
@@ -18,8 +21,6 @@ string FacilityDatabase::trim(const string& value) const {
     return value.substr(first, last - first + 1);
 }
 
-
-
 string FacilityDatabase::normalizeName(const string& name) const {
     string result = trim(name);
     for (char& character : result) {
@@ -27,7 +28,6 @@ string FacilityDatabase::normalizeName(const string& name) const {
     }
     return result;
 }
-
 
 bool FacilityDatabase::loadFromFile(
     const string& filename,
@@ -40,10 +40,13 @@ bool FacilityDatabase::loadFromFile(
     accepted = 0;
     rejected = 0;
 
+
     ifstream inputFile(filename);
     if (!inputFile.is_open()) {
         cout << "Error: Unable to open file: " << filename << endl;
     }
+
+
 
     string line;
     int lineNumber = 0;
@@ -77,6 +80,7 @@ bool FacilityDatabase::loadFromFile(
         facility.category = trim(facility.category);
 
 
+
         if (facility.id.empty() || facility.name.empty() ||
             facility.building.empty() || facility.category.empty()) {
             cout << "Warning: " << filename << ":" << lineNumber
@@ -98,27 +102,32 @@ bool FacilityDatabase::loadFromFile(
         for (const string& building : buildings) {
             if (normalizeName(building) == buildingKey) {
                 buildingName = building;
+
                 break;
             }
 
+
         }
+
 
         if (buildingName.empty()) {
             cout << "Warning: " << filename << ":" << lineNumber
                  << ": Unknown building: " << facility.building << endl;
             rejected++;
+
             continue;
         }
 
+
         facility.building = buildingName;
 
-        // Keep the category spelling from the first accepted record.
         string categoryKey = normalizeName(facility.category);
         for (const Facility& existing : facilities) {
             if (normalizeName(existing.category) == categoryKey) {
                 facility.category = existing.category;
                 break;
             }
+
 
         }
 
@@ -128,6 +137,7 @@ bool FacilityDatabase::loadFromFile(
             rejected++;
             continue;
         }
+
 
 
         facilities.push_back(facility);
@@ -143,6 +153,7 @@ bool FacilityDatabase::loadFromFile(
 
 
 }
+
 
 
 
@@ -187,4 +198,85 @@ void FacilityDatabase::searchByID(const string& id) const {
 
 
     displayFacility(facilities[index]);
+}
+
+void FacilityDatabase::searchByName(const string& name) const {
+    string key = normalizeName(name);
+    if (key.empty()) {
+        cout << "Error: Facility name cannot be empty." << endl;
+        return;
+    }
+
+    int matches = 0;
+    for (const Facility& facility : facilities) {
+        if (normalizeName(facility.name) == key) {
+            displayFacility(facility);
+            matches++;
+        }
+    }
+
+    if (matches == 0) {
+        cout << "No facilities found with name " << trim(name) << "." << endl;
+    }
+    cout << "Matches: " << matches << endl;
+}
+
+void FacilityDatabase::searchByCategory(const string& category) const {
+    string key = normalizeName(category);
+    if (key.empty()) {
+        cout << "Error: Category cannot be empty." << endl;
+        return;
+    }
+
+    int matches = 0;
+    for (const Facility& facility : facilities) {
+        if (normalizeName(facility.category) == key) {
+            displayFacility(facility);
+            matches++;
+        }
+    }
+
+    if (matches == 0) {
+        cout << "No facilities found in category " << trim(category) << "." << endl;
+    }
+    cout << "Matches: " << matches << endl;
+}
+
+void FacilityDatabase::categoryReport() const {
+    if (facilities.empty()) {
+        cout << "No facilities are loaded." << endl;
+        cout << "Total facilities: 0" << endl;
+        return;
+    }
+
+    vector<string> categories;
+    vector<int> counts;
+    for (const Facility& facility : facilities) {
+        size_t index = 0;
+        while (index < categories.size() &&
+               normalizeName(categories[index]) != normalizeName(facility.category)) {
+            index++;
+        }
+
+        if (index == categories.size()) {
+            categories.push_back(facility.category);
+            counts.push_back(0);
+        }
+        counts[index]++;
+    }
+
+    ios::fmtflags previousFlags = cout.flags();
+    streamsize previousPrecision = cout.precision();
+    cout << "Category | Count | Percentage" << endl;
+    cout << fixed << setprecision(1);
+
+    for (size_t i = 0; i < categories.size(); i++) {
+        double percentage = 100.0 * counts[i] / facilities.size();
+        cout << categories[i] << " | " << counts[i] << " | "
+             << percentage << "%" << endl;
+    }
+
+    cout.flags(previousFlags);
+    cout.precision(previousPrecision);
+    cout << "Total facilities: " << facilities.size() << endl;
 }
