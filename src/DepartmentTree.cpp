@@ -327,6 +327,7 @@ void DepartmentTree::displayPostorder() const {
         cout << "The department tree is empty." << endl;
         return;
     }
+}
 
 void DepartmentTree::displayLevelOrder() const {
     if (root == nullptr) {

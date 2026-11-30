@@ -165,12 +165,15 @@ int main(){
         }
         else if (choice == 13){
             //Run postorder traversal
+            departmentTree.displayPostorder();
         }
         else if (choice == 14){
             //Run level-order traversal
+            departmentTree.displayLevelOrder();
         }
         else if (choice == 15){
             //Department stats
+            departmentTree.displayStatistics();
         }
         else if (choice == 16){
             //Facility report
