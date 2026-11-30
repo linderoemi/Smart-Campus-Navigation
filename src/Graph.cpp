@@ -96,6 +96,12 @@ void Graph::loadGraph(string vfilename, string efilename){
 }
 
 void Graph::bfsReachable(string start){
+    //Unknown start error
+    if (adjList.find(start) == adjList.end()){
+        cout << "Building not found." << endl;
+        return;
+    }
+
     unordered_map<string, bool> visited;
     unordered_map<string, int> distance;
     queue<string> Q;
@@ -155,6 +161,7 @@ void Graph::bfsShortestPath(string start, string end){
         cout << "0 connections." << endl;
     }
     else{
+
         cout << "Connections: " << distance[end] << endl;
     }
 
