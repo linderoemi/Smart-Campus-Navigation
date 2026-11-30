@@ -4,7 +4,8 @@ Student Union
 Science Building
 Engineering Building
 Business Building
-//Get program to ignore duplicate vertices
-Library
 Gym
 Observatory
+Library
+Art Building
+Journalism Building

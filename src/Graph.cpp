@@ -42,6 +42,7 @@ void Graph::printGraph(){
 void Graph::degreeCount(){
     if (adjList.empty()){
         cout << "Empty files given." << endl;
+        return;
     }
     
     int totalConnections = 0;
@@ -128,6 +129,11 @@ void Graph::bfsReachable(string start){
 }
 
 void Graph::bfsShortestPath(string start, string end){
+    if (adjList.find(start) == adjList.end() || adjList.find(end) == adjList.end()){
+        cout << "Building(s) not found." << endl;
+        return;
+    }
+
     unordered_map<string, bool> visited;
     unordered_map<string, int> distance;
     queue<string> Q;
