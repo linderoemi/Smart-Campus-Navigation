@@ -328,11 +328,15 @@ void DepartmentTree::displayPostorder() const {
         return;
     }
 
-void DepartmentTree::displayLevelOrder() const {
+void DepartmentTree::displayPostorder() const {
     if (root == nullptr) {
         cout << "The department tree is empty." << endl;
         return;
     }
+
+    cout << "Postorder traversal:" << endl;
+    postorderHelper(root);
+}
 
     cout << "Level-order traversal:" << endl;
 
@@ -398,8 +402,8 @@ void DepartmentTree::displayStatistics() const {
     cout << "Department Statistics:" << endl;
 
     if (root == nullptr) {
-        cout << "Total Department: 0" << endl;
-        cout << "Leaf Department: 0" << endl;
+        cout << "Total Departments: 0" << endl;
+        cout << "Leaf Departments: 0" << endl;
         cout << "Tree Height: N/A" << endl;
         return;
     }
